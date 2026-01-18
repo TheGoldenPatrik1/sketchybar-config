@@ -5,6 +5,7 @@ local settings = require("settings")
 sbar.bar({
   height = settings.bar_height,
   color = colors.bar.bg,
+  position = "bottom",
   padding_right = 2,
   padding_left = 2,
   topmost = "window"
