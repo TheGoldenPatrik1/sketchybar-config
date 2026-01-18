@@ -135,3 +135,14 @@ end)
 favorites:subscribe("mouse.exited", function(env)
   sbar.set("favorites", { background = { color = colors.bg1 } })
 end)
+
+-- Add bracket for double-border effect (matching spaces style)
+sbar.add("bracket", "favorites_bracket", {
+  favorites.name,
+}, {
+  background = {
+    color = colors.popup.bg,
+    border_color = colors.bg2,
+    border_width = 2,
+  },
+})
