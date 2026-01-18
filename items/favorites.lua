@@ -2,6 +2,12 @@ local colors = require("colors")
 local icons = require("icons")
 local settings = require("settings")
 
+-- Left padding
+sbar.add("item", "favorites.padding_left", {
+  position = "left",
+  width = 4,
+})
+
 -- Main favorites button
 local favorites = sbar.add("item", "favorites", {
   position = "left",
@@ -138,11 +144,19 @@ end)
 
 -- Add bracket for double-border effect (matching spaces style)
 sbar.add("bracket", "favorites_bracket", {
+  "favorites.padding_left",
   favorites.name,
+  "favorites.padding_right",
 }, {
   background = {
     color = colors.popup.bg,
     border_color = colors.bg2,
     border_width = 2,
   },
+})
+
+-- Right padding
+sbar.add("item", "favorites.padding_right", {
+  position = "left",
+  width = 4,
 })
