@@ -26,6 +26,77 @@ local favorites = sbar.add("item", "favorites", {
   padding_right = 4,
 })
 
+-- Get app icon mappings
+local app_icons = require("helpers.app_icons")
+
+-- Popup item for Keyboard Maestro
+local km_app = sbar.add("item", "favorites.keyboard_maestro", {
+  position = "popup.favorites",
+  icon = {
+    string = app_icons["Keyboard Maestro"] or app_icons["Default"],
+    font = {
+      family = settings.font.text,
+      style = settings.font.style_map["Regular"],
+      size = 16.0,
+    },
+    color = colors.white,
+    padding_left = 8,
+    padding_right = 8,
+  },
+  label = {
+    string = "Keyboard Maestro",
+    font = {
+      family = settings.font.text,
+      style = settings.font.style_map["Regular"],
+      size = 14.0,
+    },
+    color = colors.white,
+    padding_right = 8,
+  },
+  background = {
+    color = colors.popup.bg,
+    border_color = colors.popup.border,
+    border_width = 1,
+  },
+  padding_left = 4,
+  padding_right = 4,
+  width = 180,
+})
+
+-- Popup item for Obsidian
+local obsidian_app = sbar.add("item", "favorites.obsidian", {
+  position = "popup.favorites",
+  icon = {
+    string = app_icons["Obsidian"] or app_icons["Default"],
+    font = {
+      family = settings.font.text,
+      style = settings.font.style_map["Regular"],
+      size = 16.0,
+    },
+    color = colors.white,
+    padding_left = 8,
+    padding_right = 8,
+  },
+  label = {
+    string = "Obsidian",
+    font = {
+      family = settings.font.text,
+      style = settings.font.style_map["Regular"],
+      size = 14.0,
+    },
+    color = colors.white,
+    padding_right = 8,
+  },
+  background = {
+    color = colors.popup.bg,
+    border_color = colors.popup.border,
+    border_width = 1,
+  },
+  padding_left = 4,
+  padding_right = 4,
+  width = 180,
+})
+
 -- Subscribe to mouse events
 favorites:subscribe("mouse.clicked", function(env)
   sbar.set("favorites", { popup = { drawing = "toggle" } })
