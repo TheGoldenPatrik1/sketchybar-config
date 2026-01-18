@@ -63,6 +63,19 @@ local km_app = sbar.add("item", "favorites.keyboard_maestro", {
   width = 180,
 })
 
+km_app:subscribe("mouse.clicked", function(env)
+  sbar.exec("open -a 'Keyboard Maestro'")
+  sbar.set("favorites", { popup = { drawing = false } })
+end)
+
+km_app:subscribe("mouse.entered", function(env)
+  sbar.set("favorites.keyboard_maestro", { background = { color = colors.bg2 } })
+end)
+
+km_app:subscribe("mouse.exited", function(env)
+  sbar.set("favorites.keyboard_maestro", { background = { color = colors.popup.bg } })
+end)
+
 -- Popup item for Obsidian
 local obsidian_app = sbar.add("item", "favorites.obsidian", {
   position = "popup.favorites",
@@ -96,6 +109,19 @@ local obsidian_app = sbar.add("item", "favorites.obsidian", {
   padding_right = 4,
   width = 180,
 })
+
+obsidian_app:subscribe("mouse.clicked", function(env)
+  sbar.exec("open -a 'Obsidian'")
+  sbar.set("favorites", { popup = { drawing = false } })
+end)
+
+obsidian_app:subscribe("mouse.entered", function(env)
+  sbar.set("favorites.obsidian", { background = { color = colors.bg2 } })
+end)
+
+obsidian_app:subscribe("mouse.exited", function(env)
+  sbar.set("favorites.obsidian", { background = { color = colors.popup.bg } })
+end)
 
 -- Subscribe to mouse events
 favorites:subscribe("mouse.clicked", function(env)
