@@ -8,6 +8,12 @@ sbar.add("item", "favorites.padding_left", {
   width = 4,
 })
 
+-- Right padding
+sbar.add("item", "favorites.padding_right", {
+  position = "left",
+  width = 4,
+})
+
 -- Main favorites button
 local favorites = sbar.add("item", "favorites", {
   position = "left",
@@ -153,10 +159,4 @@ sbar.add("bracket", "favorites_bracket", {
     border_color = colors.bg2,
     border_width = 2,
   },
-})
-
--- Right padding
-sbar.add("item", "favorites.padding_right", {
-  position = "left",
-  width = 4,
 })
